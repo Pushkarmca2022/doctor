@@ -2,6 +2,14 @@ import { Routes, Route } from "react-router-dom"
 import Login from "@/pages/Login"
 import Dashboard from "@/pages/Dashboard"
 import Protector from "@/routes/Protector"
+import DashboardLayout from "@/layouts/DashboardLayout"
+import OrganizationManagement from "@/pages/OrganizationManagement"
+import AddOrganization from "@/pages/AddOrganization"
+import UserDoctorManagement from "@/pages/UserDoctorManagement"
+import PatientManagement from "@/pages/PatientManagement"
+import DataManagement from "@/pages/DataManagement"
+import LicenseManagement from "@/pages/LicenseManagement"
+import IntegrationManagement from "@/pages/IntegrationManagement"
 
 export default function AppRoutes() {
     return (
@@ -12,6 +20,17 @@ export default function AppRoutes() {
             {/* Protected Routes */}
             <Route element={<Protector />}>
                 <Route path="/dashboard" element={<Dashboard />} />
+
+                {/* Management Pages with Layout */}
+                <Route element={<DashboardLayout />}>
+                    <Route path="/organization" element={<OrganizationManagement />} />
+                    <Route path="/organization/add" element={<AddOrganization />} />
+                    <Route path="/users-doctors" element={<UserDoctorManagement />} />
+                    <Route path="/patients" element={<PatientManagement />} />
+                    <Route path="/data" element={<DataManagement />} />
+                    <Route path="/licenses" element={<LicenseManagement />} />
+                    <Route path="/integrations" element={<IntegrationManagement />} />
+                </Route>
             </Route>
         </Routes>
     )
