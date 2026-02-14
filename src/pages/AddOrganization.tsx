@@ -9,8 +9,8 @@ import { AlertCircle } from "lucide-react"
 function ValidationAlert({ message, validationErrors }: { message: string | null, validationErrors: any }) {
     if (!message && !validationErrors) return null;
 
-    const flattenErrors = (errors: any, prefix = ''): JSX.Element[] => {
-        let result: JSX.Element[] = [];
+    const flattenErrors = (errors: any, prefix = ''): any => {
+        let result: any = [];
 
         if (!errors || typeof errors !== 'object') return result;
 
@@ -71,9 +71,12 @@ export default function AddOrganization() {
         setGlobalError(null)
         setValidationErrors(null)
         try {
-            // @ts-ignore - Store action update pending
-            await addOrganization(data as Organization, logoFile)
-            navigate("/organization")
+            const newOrg = await addOrganization(data as Organization, logoFile)
+            if (newOrg?.id) {
+                navigate(`/organization/edit/${newOrg.id}`)
+            } else {
+                navigate("/organization")
+            }
         } catch (error: any) {
             console.error("Failed to add organization", error)
             // ... rest of catch block

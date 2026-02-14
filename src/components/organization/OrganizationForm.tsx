@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react"
+import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -13,6 +14,9 @@ interface OrganizationFormProps {
 }
 
 export function OrganizationForm({ onSubmit, initialData, onChange }: OrganizationFormProps) {
+    const navigate = useNavigate()
+    const [isAccountSettingsOpen, setIsAccountSettingsOpen] = useState(!!initialData)
+
     const [formData, setFormData] = useState<Partial<Organization>>({
         name: "",
         email_address: "",
@@ -327,56 +331,41 @@ export function OrganizationForm({ onSubmit, initialData, onChange }: Organizati
 
                         {/* Account & Login Settings */}
                         <div className="mt-8 pt-6 border-t border-gray-100">
-                            <div className="flex items-center justify-between cursor-pointer mb-4">
+                            <div
+                                className="flex items-center justify-between cursor-pointer mb-4"
+                                onClick={() => setIsAccountSettingsOpen(!isAccountSettingsOpen)}
+                            >
                                 <h2 className="text-lg font-normal text-gray-700">Account & Login Settings</h2>
-                                <ChevronDown className="h-5 w-5 text-gray-400" />
+                                <ChevronDown
+                                    className={cn(
+                                        "h-5 w-5 text-gray-400 transition-transform duration-200",
+                                        isAccountSettingsOpen ? "rotate-180" : ""
+                                    )}
+                                />
                             </div>
-                            <div className="grid grid-cols-2 gap-6">
-                                <div className="col-span-2">
-                                    <Label className="text-gray-600 text-xs mb-1 block">Admin Username</Label>
-                                    <Input
-                                        placeholder="Admin Username"
-                                        className="bg-gray-50 border-gray-200"
-                                        value={formData.admin?.username}
-                                        onChange={(e) => handleNestedChange("admin", "username", e.target.value)}
-                                    />
-                                </div>
-                                <div className="col-span-2">
-                                    <Label className="text-gray-600 text-xs mb-1 block">Admin Email</Label>
-                                    <Input
-                                        placeholder="Admin Email"
-                                        className="bg-gray-50 border-gray-200"
-                                        value={formData.admin?.email}
-                                        onChange={(e) => handleNestedChange("admin", "email", e.target.value)}
-                                    />
-                                </div>
-                                <div className="col-span-2">
-                                    <Label className="text-gray-600 text-xs mb-1 block">Admin Password</Label>
-                                    <Input
-                                        type="password"
-                                        placeholder="Password"
-                                        className="bg-gray-50 border-gray-200"
-                                        value={formData.admin?.password}
-                                        onChange={(e) => handleNestedChange("admin", "password", e.target.value)}
-                                    />
-                                </div>
-                                {/* Account Status */}
-                                <div className="col-span-2">
-                                    <Label className="text-gray-600 text-xs mb-1 block">Account Status</Label>
-                                    <div className="relative w-1/3">
-                                        <select
-                                            className="w-full appearance-none bg-gray-50 border border-gray-200 rounded-md py-2 px-3 text-sm text-green-600 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                            value={formData.status}
-                                            onChange={(e) => handleChange("status", e.target.value)}
-                                        >
-                                            <option value="Active">Active</option>
-                                            <option value="Inactive">Inactive</option>
-                                            <option value="Pending">Pending</option>
-                                        </select>
-                                        <ChevronDown className="absolute right-3 top-2.5 h-4 w-4 text-gray-400 pointer-events-none" />
+
+                            {isAccountSettingsOpen && (
+                                <div className="space-y-4">
+                                    <div className="flex justify-between items-center py-2 border-b border-gray-50">
+                                        <span className="text-sm text-gray-600 font-medium">Organizational Admin</span>
+                                        <div className="flex items-center gap-4">
+                                            <span className="text-sm text-gray-400">Organization Admin not assigned</span>
+                                            <button
+                                                type="button"
+                                                className="text-sm font-semibold text-[#0f4c81] hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+                                                onClick={() => initialData?.id && navigate(`/organization/assign-admin/${initialData.id}`)}
+                                                disabled={!initialData?.id}
+                                            >
+                                                Assign Admin
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div className="flex justify-between items-center py-2">
+                                        <span className="text-sm text-gray-600 font-medium">Admin Account Status</span>
+                                        <span className="text-sm text-gray-500">NA</span>
                                     </div>
                                 </div>
-                            </div>
+                            )}
                         </div>
                     </div>
                 </div>

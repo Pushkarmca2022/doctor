@@ -17,7 +17,7 @@ export function DashboardHeader() {
         navigate("/login")
     }
 
-    const isAddPage = location.pathname.includes("/add") || location.pathname.includes("/edit")
+    const isAddPage = location.pathname.includes("/add") || location.pathname.includes("/edit") || location.pathname.includes("/assign-admin")
 
     return (
         <header

@@ -11,6 +11,7 @@ import DataManagement from "@/pages/DataManagement"
 import LicenseManagement from "@/pages/LicenseManagement"
 import IntegrationManagement from "@/pages/IntegrationManagement"
 import EditOrganization from "@/pages/EditOrganization"
+import AssignAdmin from "@/pages/AssignAdmin"
 
 export default function AppRoutes() {
     return (
@@ -32,6 +33,7 @@ export default function AppRoutes() {
                     <Route path="/data" element={<DataManagement />} />
                     <Route path="/licenses" element={<LicenseManagement />} />
                     <Route path="/integrations" element={<IntegrationManagement />} />
+                    <Route path="/organization/assign-admin/:id" element={<AssignAdmin />} />
                 </Route>
             </Route>
         </Routes>

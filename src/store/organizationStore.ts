@@ -13,7 +13,7 @@ interface OrganizationState {
     loading: boolean
     error: string | null
     fetchOrganizations: (page?: number, limit?: number, search?: string, sortBy?: string, sortOrder?: 'asc' | 'desc') => Promise<void>
-    addOrganization: (org: Organization, logoFile?: File | null) => Promise<void>
+    addOrganization: (org: Organization, logoFile?: File | null) => Promise<Organization>
     updateOrganization: (id: string, data: Partial<Organization>, logoFile?: File | null) => Promise<void>
     deleteOrganization: (id: string) => Promise<void>
 }
@@ -50,6 +50,7 @@ export const useOrganizationStore = create<OrganizationState>((set) => ({
                 organizations: [createdOrg, ...state.organizations],
                 loading: false
             }))
+            return createdOrg; // Return the created organization
         } catch (error: any) {
             set({ error: error.message || "Failed to create organization", loading: false })
             throw error; // Re-throw to handle in component (e.g., showing toast)
