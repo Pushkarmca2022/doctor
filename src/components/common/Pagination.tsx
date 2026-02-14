@@ -23,7 +23,7 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
                 <span className="text-xs text-gray-400">Together We Beat Cancer</span>
             </div>
 
-            {/* Pagination Controls */}
+
             <div className="flex items-center gap-2 text-sm text-gray-600">
                 <Button
                     variant="ghost"
@@ -37,36 +37,44 @@ export function Pagination({ currentPage, totalPages, onPageChange }: Pagination
                 </Button>
 
                 <div className="flex items-center gap-1">
-                    <button
-                        className={`h-8 w-8 rounded-full ${currentPage === 1 ? 'bg-gradient-to-r from-[#0f4c81] to-[#9c27b0] text-white shadow-sm' : 'hover:bg-gray-100'}`}
-                        onClick={() => onPageChange(1)}
-                    >
-                        1
-                    </button>
-                    {totalPages > 5 && currentPage > 3 && <span className="px-1">...</span>}
+                    {(() => {
+                        const pages = [];
+                        if (totalPages <= 7) {
+                            for (let i = 1; i <= totalPages; i++) pages.push(i);
+                        } else {
+                            if (currentPage <= 4) {
+                                for (let i = 1; i <= 5; i++) pages.push(i);
+                                pages.push('...');
+                                pages.push(totalPages);
+                            } else if (currentPage >= totalPages - 3) {
+                                pages.push(1);
+                                pages.push('...');
+                                for (let i = totalPages - 4; i <= totalPages; i++) pages.push(i);
+                            } else {
+                                pages.push(1);
+                                pages.push('...');
+                                pages.push(currentPage - 1);
+                                pages.push(currentPage);
+                                pages.push(currentPage + 1);
+                                pages.push('...');
+                                pages.push(totalPages);
+                            }
+                        }
 
-                    {/* Simplified logic for example: just showing a few numbers */}
-                    {[2, 3].map(page => (
-                        <button
-                            key={page}
-                            className={`h-8 w-8 rounded-full ${currentPage === page ? 'bg-gradient-to-r from-[#0f4c81] to-[#9c27b0] text-white' : 'hover:bg-gray-100'}`}
-                            onClick={() => onPageChange(page)}
-                        >
-                            {page}
-                        </button>
-                    ))}
-
-                    <span className="px-1">...</span>
-                    <button
-                        className="h-8 w-8 rounded-full hover:bg-gray-100"
-                    >
-                        67
-                    </button>
-                    <button
-                        className="h-8 w-8 rounded-full hover:bg-gray-100"
-                    >
-                        68
-                    </button>
+                        return pages.map((page, index) => (
+                            page === '...' ? (
+                                <span key={`ellipsis-${index}`} className="px-1">...</span>
+                            ) : (
+                                <button
+                                    key={page}
+                                    className={`h-8 w-8 rounded-full ${currentPage === page ? 'bg-gradient-to-r from-[#0f4c81] to-[#9c27b0] text-white shadow-sm' : 'hover:bg-gray-100'}`}
+                                    onClick={() => onPageChange(page as number)}
+                                >
+                                    {page}
+                                </button>
+                            )
+                        ));
+                    })()}
                 </div>
 
                 <Button

@@ -1,38 +1,81 @@
 import { create } from 'zustand'
 import type { Organization } from "@/types/organization"
-import { MOCK_ORGANIZATIONS } from "@/services/organizationMockData"
+import { organizationService } from "@/services/organizationService"
 
 interface OrganizationState {
     organizations: Organization[]
+    total: number
+    page: number
+    limit: number
+    sortBy?: string
+    sortOrder?: 'asc' | 'desc'
     loading: boolean
     error: string | null
-    fetchOrganizations: () => void
-    addOrganization: (org: Omit<Organization, 'id'>) => void
+    fetchOrganizations: (page?: number, limit?: number, search?: string, sortBy?: string, sortOrder?: 'asc' | 'desc') => Promise<void>
+    addOrganization: (org: Organization, logoFile?: File | null) => Promise<void>
+    updateOrganization: (id: string, data: Partial<Organization>, logoFile?: File | null) => Promise<void>
+    deleteOrganization: (id: string) => Promise<void>
 }
 
 export const useOrganizationStore = create<OrganizationState>((set) => ({
-    organizations: MOCK_ORGANIZATIONS, // Initial mock data
+    organizations: [],
+    total: 0,
+    page: 1,
+    limit: 5,
+    sortBy: undefined,
+    sortOrder: undefined,
     loading: false,
     error: null,
-    fetchOrganizations: () => {
-        // In a real app, this would be an API call
-        set({ loading: true })
-        setTimeout(() => {
+
+    fetchOrganizations: async (page = 1, limit = 5, search = "", sortBy, sortOrder) => {
+        set({ loading: true, error: null })
+        try {
+            const { organizations, total } = await organizationService.getAllOrganizations(page, limit, search, sortBy, sortOrder)
+            set({ organizations, total, page, limit, sortBy, sortOrder, loading: false })
+        } catch (error: any) {
+            set({ error: error.message || "Failed to fetch organizations", loading: false })
+        }
+    },
+
+    addOrganization: async (newOrg, logoFile) => {
+        console.log("newOrg", newOrg)
+        set({ loading: true, error: null })
+        try {
+            const createdOrg = await organizationService.createOrganization(newOrg, logoFile)
             set((state) => ({
-                organizations: state.organizations,
+                organizations: [createdOrg, ...state.organizations],
                 loading: false
             }))
-        }, 500)
+        } catch (error: any) {
+            set({ error: error.message || "Failed to create organization", loading: false })
+            throw error; // Re-throw to handle in component (e.g., showing toast)
+        }
     },
-    addOrganization: (newOrg) => {
-        set((state) => {
-            const orgWithId = {
-                ...newOrg,
-                id: Math.random().toString(36).substr(2, 9), // Simple generic ID
-            }
-            return {
-                organizations: [orgWithId, ...state.organizations]
-            }
-        })
+
+    updateOrganization: async (id, data, logoFile) => {
+        set({ loading: true, error: null })
+        try {
+            const updatedOrg = await organizationService.updateOrganization(id, data, logoFile)
+            set((state) => ({
+                organizations: state.organizations.map(org => org.id === id ? updatedOrg : org),
+                loading: false
+            }))
+        } catch (error: any) {
+            set({ error: error.message || "Failed to update organization", loading: false })
+            throw error
+        }
+    },
+
+    deleteOrganization: async (id) => {
+        set({ loading: true, error: null })
+        try {
+            await organizationService.deleteOrganization(id)
+            set((state) => ({
+                organizations: state.organizations.filter(org => org.id !== id),
+                loading: false
+            }))
+        } catch (error: any) {
+            set({ error: error.message || "Failed to delete organization", loading: false })
+        }
     }
 }))

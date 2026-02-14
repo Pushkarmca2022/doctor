@@ -10,6 +10,7 @@ import PatientManagement from "@/pages/PatientManagement"
 import DataManagement from "@/pages/DataManagement"
 import LicenseManagement from "@/pages/LicenseManagement"
 import IntegrationManagement from "@/pages/IntegrationManagement"
+import EditOrganization from "@/pages/EditOrganization"
 
 export default function AppRoutes() {
     return (
@@ -25,6 +26,7 @@ export default function AppRoutes() {
                 <Route element={<DashboardLayout />}>
                     <Route path="/organization" element={<OrganizationManagement />} />
                     <Route path="/organization/add" element={<AddOrganization />} />
+                    <Route path="/organization/edit/:id" element={<EditOrganization />} />
                     <Route path="/users-doctors" element={<UserDoctorManagement />} />
                     <Route path="/patients" element={<PatientManagement />} />
                     <Route path="/data" element={<DataManagement />} />
