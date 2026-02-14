@@ -31,19 +31,19 @@ export default function Dashboard() {
         {
             title: "Data Management",
             description: "Lorem Ipsum Lorem Smit Lorem Ipsum Dorem Smit Lorem Ipsum Dorem Smit",
-            icon: Database,
+
             path: "/data",
         },
         {
             title: "License Management",
             description: "Lorem Ipsum Lorem Smit Lorem Ipsum Dorem Smit Lorem Ipsum Dorem Smit",
-            icon: FileKey,
+
             path: "/licenses",
         },
         {
             title: "Integration Management",
             description: "Lorem Ipsum Lorem Smit Lorem Ipsum Dorem Smit Lorem Ipsum Dorem Smit",
-            icon: LinkIcon,
+
             path: "/integrations",
         },
     ]

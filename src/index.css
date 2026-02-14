@@ -58,3 +58,10 @@
     @apply bg-background text-foreground;
   }
 }
+
+.gradient-text {
+
+  background: linear-gradient(90deg, #0b5ed7, #8e44ad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

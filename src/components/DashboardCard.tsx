@@ -27,12 +27,12 @@ export function DashboardCard({
                 "group relative flex cursor-pointer flex-col items-center justify-center gap-4 overflow-hidden rounded-3xl border p-8 text-center transition-all duration-300 hover:shadow-xl",
                 isActive
                     ? "bg-gradient-to-br from-[#0f4c81] to-[#9c27b0] text-white border-transparent shadow-xl"
-                    : "bg-white border-gray-100 text-gray-600 hover:border-transparent hover:bg-gradient-to-br hover:from-[#0f4c81] hover:to-[#9c27b0] hover:text-white"
+                    : "bg-gradient-to-br from-[#03619B05] to-[#C946CF05]  border-gray-100 text-gray-600 hover:border-transparent hover:bg-gradient-to-br hover:from-[#0f4c81] hover:to-[#9c27b0] hover:text-white"
             )}
         >
             <h3 className={cn(
                 "text-lg font-bold transition-colors duration-300",
-                isActive ? "text-white" : "text-[#9c27b0] group-hover:text-white"
+                isActive ? "text-white" : "gradient-text group-hover:text-white group-hover:[-webkit-text-fill-color:white] "
             )}>
                 {title}
             </h3>
@@ -44,10 +44,10 @@ export function DashboardCard({
                 {description}
             </p>
 
-            <div className="mt-2 flex items-center justify-center">
+            {Icon && <div className="mt-2 flex items-center justify-center">
                 <span className="mr-2 text-lg font-light opacity-60">+</span>
-                {Icon && <Icon className={cn("h-6 w-6 transition-colors duration-300", isActive ? "text-white" : "text-[#9c27b0] group-hover:text-white")} />}
-            </div>
+                <Icon className={cn("h-6 w-6 transition-colors duration-300", isActive ? "text-white" : "text-[#9c27b0] group-hover:text-white")} />
+            </div>}
         </div>
     )
 }
