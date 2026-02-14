@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { ChevronDown, Plus } from "lucide-react"
 import type { Organization } from "@/types/organization"
+import { cn } from "@/lib/utils"
 
 interface OrganizationFormProps {
     onSubmit: (data: Partial<Organization>) => void
@@ -93,10 +94,15 @@ export function OrganizationForm({ onSubmit, initialData, onChange }: Organizati
                 <div className="flex items-center justify-between">
                     <h1 className="text-2xl font-bold text-[#0f4c81]">Organization Information</h1>
                     <Button
-                        className="bg-gradient-to-r from-[#0f4c81] to-[#9c27b0] text-white rounded-full px-8 hover:opacity-90 transition-opacity"
+                        className={cn(
+                            "text-white rounded-full px-8 transition-all hover:opacity-90 shadow-sm",
+                            initialData
+                                ? "bg-[#0f4c81] hover:bg-[#0a3b66]"
+                                : "bg-gradient-to-r from-[#0f4c81] to-[#9c27b0]"
+                        )}
                         type="submit"
                     >
-                        Save
+                        {initialData ? "Edit" : "Save "}
                     </Button>
                 </div>
 

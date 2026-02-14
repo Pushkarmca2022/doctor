@@ -82,13 +82,14 @@ export default function OrganizationManagement() {
     }
 
     const totalPages = Math.ceil(total / limitParam) || 1;
+    const endIdx = (total > 0) ? Math.min(pageParam * limitParam, total) : 0;
 
     return (
         <div className="container mx-auto px-4 py-6 space-y-6">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <h1 className="text-xl font-semibold text-gray-800">
-                    Organization Management <span className="ml-2 text-sm font-normal text-gray-500">({total})</span>
+                    organizationManagement <span className="ml-2 text-sm font-normal text-gray-500">({endIdx} of {total})</span>
                 </h1>
 
                 <Button

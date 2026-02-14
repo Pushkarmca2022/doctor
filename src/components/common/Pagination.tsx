@@ -1,8 +1,6 @@
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-
-// Replace with actual logo import if available, or use text for now
-// import smallLogo from "@/assets/small-logo.png" 
+import paginationIcon from "@/assets/paginationicon.jpg"
 
 interface PaginationProps {
     currentPage: number
@@ -12,15 +10,10 @@ interface PaginationProps {
 
 export function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) {
     return (
-        <div className="flex items-center justify-between py-4">
+        <div className="relative flex items-center justify-center py-4 border-t border-gray-100">
             {/* Logo Section */}
-            <div className="flex items-center gap-2">
-                {/* Placeholder for 4baseCare logo */}
-                <div className="flex items-center gap-1">
-                    <span className="font-bold text-gray-700">4base</span>
-                    <span className="text-blue-600">Care</span>
-                </div>
-                <span className="text-xs text-gray-400">Together We Beat Cancer</span>
+            <div className="absolute left-0 flex items-center">
+                <img src={paginationIcon} alt="4baseCare" className="h-10 w-auto" />
             </div>
 
 

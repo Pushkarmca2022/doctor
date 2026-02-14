@@ -114,9 +114,9 @@ export function OrganizationInfoCard({ organization, onLogoChange }: Organizatio
                     </div>
 
                     {/* Badge */}
-                    <span className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
+                    {organization?.id && <span className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-medium text-green-700">
                         Organization
-                    </span>
+                    </span>}
                 </div>
             </div>
 

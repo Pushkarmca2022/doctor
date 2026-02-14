@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { useLoaderStore } from "@/store/loaderStore"
 import type { Organization } from "@/types/organization"
 import { organizationService } from "@/services/organizationService"
 
@@ -29,11 +30,14 @@ export const useOrganizationStore = create<OrganizationState>((set) => ({
 
     fetchOrganizations: async (page = 1, limit = 5, search = "", sortBy, sortOrder) => {
         set({ loading: true, error: null })
+        useLoaderStore.getState().showLoader()
         try {
             const { organizations, total } = await organizationService.getAllOrganizations(page, limit, search, sortBy, sortOrder)
             set({ organizations, total, page, limit, sortBy, sortOrder, loading: false })
         } catch (error: any) {
             set({ error: error.message || "Failed to fetch organizations", loading: false })
+        } finally {
+            useLoaderStore.getState().hideLoader()
         }
     },
 

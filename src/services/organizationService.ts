@@ -26,9 +26,9 @@ const mapApiDataToOrganization = (data: any): Organization => {
             password: ""
         },
         licenses: {
-            org_hospital_lab_licenses: data.org_hospital_lab_licenses || 0,
-            hospital_lab_licenses: data.hospital_lab_licenses || 0,
-            user_licenses: data.user_licenses || 0
+            org_hospital_lab_licenses: data.licenses?.org_hospital_lab_licenses || 0,
+            hospital_lab_licenses: data.licenses?.hospital_lab_licenses || 0,
+            user_licenses: data.licenses?.user_licenses || 0
         },
         app_access: data.app_access || [],
         prefix: data.prefix || "",
