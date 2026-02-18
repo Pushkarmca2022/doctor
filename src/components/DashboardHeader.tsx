@@ -38,7 +38,7 @@ export function DashboardHeader() {
                 {/* Text Block */}
                 <div className="flex flex-col text-left font-black leading-none text-blue-900">
                     <span className="text-lg md:text-xl font-bold text-[#0a7bcf] block">Onco</span>
-                    <span className="text-lg md:text-xl font-bold text-[#0a7bcf] block -mt-1">
+                    <span className="text-lg md:text-xl font-bold text-[#0a7bcf] block -mt-2">
                         Bench <span className="text-[24px] md:text-[29px] font-bold text-[#C946CF]">360</span>
                     </span>
                 </div>

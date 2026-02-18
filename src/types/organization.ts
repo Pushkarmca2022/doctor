@@ -31,6 +31,9 @@ export interface Organization {
     app_access: string[] // e.g., ["OBC", "OBL"]
     prefix: string
     sequence_number: number
+    hospital_code?: string,
+    lab_code?: string,
+    org_code?: string,
     status?: 'Active' | 'Inactive' | 'Pending' // Backend might return this
     // Admin details might not be returned in the list view, but needed for creation
     admin?: OrganizationAdmin

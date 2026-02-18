@@ -308,23 +308,36 @@ export function OrganizationForm({ onSubmit, initialData, onChange }: Organizati
                         {/* Organization ID Sequence */}
                         <div className="mt-8 pt-6 border-t border-gray-100">
                             <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-4">ORGANIZATION ID SEQUENCE</h3>
-                            <div className="flex items-center gap-4 bg-gray-50 p-4 rounded-lg">
-                                <Label className="text-sm text-gray-600 min-w-[120px]">Organization Prefix</Label>
-                                <div className="flex items-center gap-2 flex-1">
-                                    <Input
-                                        placeholder="Prefix"
-                                        className="h-8 text-sm"
-                                        value={formData.prefix}
-                                        onChange={(e) => handleChange("prefix", e.target.value)}
-                                    />
-                                    <Plus className="h-4 w-4 text-blue-500" />
-                                    <Input
-                                        type="number"
-                                        placeholder="Seq. No"
-                                        className="h-8 text-sm w-20"
-                                        value={formData.sequence_number}
-                                        onChange={(e) => handleChange("sequence_number", parseInt(e.target.value) || 1)}
-                                    />
+                            <div className="flex flex-col md:flex-row items-center justify-between bg-white p-4 rounded-lg border border-gray-100 shadow-sm">
+                                <div className="flex items-center gap-4 w-full md:w-auto">
+                                    <Label className="text-sm text-gray-600 min-w-[120px] whitespace-nowrap">Organization Prefix</Label>
+                                    <div className="flex items-center gap-2">
+                                        <div className="relative">
+                                            <Input
+                                                placeholder="Add Text"
+                                                className="h-9 text-sm w-32 bg-gray-50 border-gray-200 text-center"
+                                                value={formData.prefix}
+                                                onChange={(e) => handleChange("prefix", e.target.value)}
+                                            />
+                                        </div>
+                                        <Plus className="h-4 w-4 text-gray-400" />
+                                        <div className="relative">
+                                            <Input
+                                                type="number"
+                                                placeholder="Add Number"
+                                                className="h-9 text-sm w-32 bg-gray-50 border-gray-200 text-center"
+                                                value={formData.sequence_number}
+                                                onChange={(e) => handleChange("sequence_number", parseInt(e.target.value) || 1)}
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="flex items-center gap-8 mt-4 md:mt-0 w-full md:w-auto justify-end">
+                                    <div className="flex items-center gap-4">
+                                        <span className="text-sm text-gray-600">Org. ID</span>
+                                        <span className="text-sm text-gray-400 font-mono tracking-wider">#####</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>

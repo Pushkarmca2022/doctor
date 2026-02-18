@@ -43,21 +43,65 @@ const mapApiDataToOrganization = (data: any): Organization => {
     };
 };
 
+// Helper to map Hierarchy API response to Organization type
+const mapHierarchyDataToOrganization = (item: any): Organization => {
+    const entity = item.entity || {};
+    return {
+        id: `TMC${String(item.id)}` || "",
+        name: item.name,
+        email_address: entity.email_address || "",
+        logo: entity.logo,
+        hospital_code: `TMC${item.id}-${entity.code}` || "",
+        lab_code: entity.lab_code || "",
+        org_code: entity.org_code || "",
+        contact_number: entity.contact_number || "",
+        contact_country_code: entity.contact_country_code || "+91",
+        is_enterprise: Boolean(item.is_enterprise),
+        status: item.status === 'ACTIVE' ? 'Active' : 'Inactive',
+        address: {
+            address_line: "", // Not provided in hierarchy view
+            country: "",
+            state: "",
+            city: "",
+            postal_code: ""
+        },
+        // Defaults for missing fields in hierarchy view
+        admin: {
+            username: "",
+            email: "",
+            password: ""
+        },
+        licenses: {
+            org_hospital_lab_licenses: 0,
+            hospital_lab_licenses: 0,
+            user_licenses: 0
+        },
+        app_access: [],
+        prefix: entity.prefix_text || "",
+        sequence_number: entity.id_sequence || 0,
+
+        // UI Mappings
+        orgId: item.code,
+        // Map 'HOSPITAL' -> 'Hospital', 'LAB' -> 'Lab', 'ORGANIZATION' -> 'Global'/Organization
+        entityType: item.type ? (item.type.charAt(0) + item.type.slice(1).toLowerCase()) : 'Global',
+        created_at: entity.created_at,
+        updated_at: entity.updated_at
+    };
+};
+
 export const organizationService = {
-    // Get all organizations with pagination and search
+    // Get all organizations with pagination and search (Hierarchy View)
     getAllOrganizations: async (page = 1, limit = 5, search = "", sortBy?: string, sortOrder?: 'asc' | 'desc'): Promise<{ organizations: Organization[], total: number }> => {
         try {
-            // Ensure search is empty if not provided or empty object string
-            // Ensure search is valid JSON or empty string (optional validation, skipping for now as we pass it directly)
-
             const params = { page, limit, search, sort: sortBy, order: sortOrder };
-            const response = await api.get<{ data: any[], meta?: { total: number }, total?: number, count?: number }>("/organizations", { params });
+            // Use hierarchy endpoint
+            const response = await api.get<{ data: any[], meta?: { total: number }, total?: number, count?: number }>("/organizations/hierarchy", { params });
 
             // Prioritize meta.total as per user request
             const total = response.data.meta?.total ?? 0;
 
             return {
-                organizations: response.data.data.map(mapApiDataToOrganization),
+                organizations: response.data.data.map(mapHierarchyDataToOrganization),
                 total
             };
         } catch (error) {

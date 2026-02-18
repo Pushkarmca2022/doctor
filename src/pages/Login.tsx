@@ -10,7 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { authService } from "@/services/authService"
 
 // Assets
-import backgroundDetail from "@/assets/background.jpg"
+import backgroundDetail from "@/assets/backscreen.svg"
 import bannerLogo from "@/assets/Group_9.svg"
 import loginIcon from "@/assets/loginIcon.jpg"
 
@@ -80,7 +80,7 @@ export default function Login() {
 
     return (
         <div className="relative flex h-screen w-full items-center justify-center overflow-hidden bg-no-repeat bg-center"
-            style={{ backgroundImage: `url(${backgroundDetail})`, backgroundSize: '100% 100%' }}>
+            style={{ backgroundImage: `url(${backgroundDetail})` }}>
 
             {/* Overlay to ensure text readability */}
             <div className="absolute inset-0 bg-blue-900/40"></div>

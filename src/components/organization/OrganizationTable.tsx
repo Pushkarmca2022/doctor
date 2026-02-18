@@ -145,7 +145,7 @@ export function OrganizationTable({ data, onSearch, onSort, sortBy, sortOrder, s
                                 {renderHeader("Lab/Hospital Name", "name")}
                                 {renderHeader("Entity", "entityType", false)}
                                 {renderHeader("Enterprise", "is_enterprise")}
-                                {renderHeader("Status", "status", false)}
+                                {/* {renderHeader("Status", "status", false)} */}
                                 <th className="px-4 py-4 font-medium text-center">
                                     Actions
                                 </th>
@@ -156,8 +156,8 @@ export function OrganizationTable({ data, onSearch, onSort, sortBy, sortOrder, s
                                 data.map((org) => (
                                     <tr key={org.id} className="hover:bg-[#e5f2ff] transition-colors cursor-pointer" onClick={() => navigate(`/organization/edit/${org.id}`)}>
                                         <td className="py-4 px-4 text-gray-500 font-medium">{org.orgId}</td>
-                                        <td className="py-4 px-4 text-gray-500">-</td>
-                                        <td className="py-4 px-4 text-gray-500">-</td>
+                                        <td className="py-4 px-4 text-gray-500">{org.hospital_code}</td>
+                                        <td className="py-4 px-4 text-gray-500">{org.lab_code}</td>
                                         <td className="py-4 px-4 text-[#0f4c81] font-medium">{org.name}</td>
                                         <td className="py-4 px-4">
                                             <div className="flex items-center gap-2">
@@ -176,13 +176,13 @@ export function OrganizationTable({ data, onSearch, onSort, sortBy, sortOrder, s
                                                     org.status === 'Inactive' ? "bg-red-500" : "bg-gray-400"
                                             )}></div>
                                         </td>
-                                        <td className="py-4 px-4 text-center">
+                                        {/* <td className="py-4 px-4 text-center">
                                             <div className="flex items-center justify-center gap-2">
                                                 <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); handleDeleteClick(org.id!); }}>
                                                     <Trash2 className="h-4 w-4 text-red-500" />
                                                 </Button>
                                             </div>
-                                        </td>
+                                        </td> */}
                                     </tr>
                                 ))
                             ) : (
